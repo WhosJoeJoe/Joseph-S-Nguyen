@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Dash | Guitar Repair &amp; Maintenance in San Diego</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
+    <div class="container">
+      <a class="navbar-brand d-none d-lg-flex align-items-center" href="./guitarDash.html">
+        <img src="./images/guitarDash.svg" alt="Guitar Dash Logo">
+      </a>
+      <button
+        id="svgNavToggler"
+        class="svg-nav-toggler d-lg-none"
+        type="button"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <img src="./images/guitarDash.svg" alt="Open Navigation Menu">
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./guitarDash.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./services.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./myGuitars.html">Guitar Locker</a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <a href="./getQuote.html" class="btn-gold">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="subhead-badge">Serving the National Capital Region</span>
+          <h1 class="hero-title">Precision Guitar Repair &amp; Maintenance</h1>
+          <p class="lead text-secondary mb-4">
+            From full Floyd Rose and hardtail setups to fret leveling, electronics upgrades, and structural repairs—dialed in to match your exact playing style.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="./getQuote.html" class="btn-gold">Request a Free Quote</a>
+            <a href="./services.html" class="btn-outline-gold">View Service Menu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content-section">
+    <div class="container">
+
+      <!-- Highlights -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="dark-card">
+            <h3 class="h5 text-gold mb-2">Custom Playability Setups</h3>
+            <p class="text-secondary mb-0">Truss rod relief, nut slot filing, action height, and pinpoint intonation tailored to your string gauge and tuning.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dark-card">
+            <h3 class="h5 text-gold mb-2">Electronics &amp; Pickup Swaps</h3>
+            <p class="text-secondary mb-0">Clean soldering, shielding, custom coil-splits, pot/switch replacements, and active-to-passive conversions.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dark-card">
+            <h3 class="h5 text-gold mb-2">Fast Local Turnaround</h3>
+            <p class="text-secondary mb-0">Conveniently located in Pacific Beach / San Diego (92109) with transparent pricing and photo updates.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bench Gallery -->
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="subhead-badge mb-1">On The Bench</span>
+          <h2 class="h2 mb-0">Recent Work</h2>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="gallery-card">
+            <img src="./images/guitar_1.jpg" alt="Guitar repair and setup showcase 1">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="gallery-card">
+            <img src="./images/guitar_2.jpg" alt="Guitar repair and setup showcase 2">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 Guitar Dash. San Diego, CA.</span>
+      <span>3509 Del Rey St, San Diego, CA 92109 &bull; (949) 310-1804</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const mainNavEl = document.getElementById("mainNav");
+      const svgNavToggler = document.getElementById("svgNavToggler");
+      if (!mainNavEl || !svgNavToggler) return;
+      const collapseInstance = window.bootstrap && window.bootstrap.Collapse
+        ? window.bootstrap.Collapse.getOrCreateInstance(mainNavEl, { toggle: false })
+        : null;
+      svgNavToggler.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (collapseInstance) collapseInstance.toggle();
+        else {
+          mainNavEl.classList.toggle("show");
+          svgNavToggler.setAttribute("aria-expanded", String(mainNavEl.classList.contains("show")));
+        }
+      });
+      mainNavEl.addEventListener("shown.bs.collapse", () => svgNavToggler.setAttribute("aria-expanded", "true"));
+      mainNavEl.addEventListener("hidden.bs.collapse", () => svgNavToggler.setAttribute("aria-expanded", "false"));
+    })();
+  </script>
+</body>
+</html>
